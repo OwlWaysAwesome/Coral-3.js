@@ -1,0 +1,16 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-orange-coral/
+.vercel/
+.world-check/
+.DS_Store
+
+# Large rendered video outputs
+*.mp4
+
+# Exclude unrelated local experiments (repo contains only the orange coral specimen)
+src/
+flap-coral.html
+scripts/verify_and_record.mjs
+scripts/verify_flap_coral.mjs
