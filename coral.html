@@ -57,40 +57,12 @@
       .hud-top {
         display: flex;
         align-items: flex-start;
-        justify-content: space-between;
-        gap: 16px;
-      }
-
-      .title-block {
-        background: rgba(255, 255, 255, 0.84);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(31, 27, 29, 0.08);
-        border-radius: 12px;
-        padding: 10px 14px;
-        box-shadow: 0 4px 20px rgba(31, 27, 29, 0.04);
-      }
-
-      .title-kicker {
-        font-size: 10px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: #b5421f;
-        font-weight: 600;
-        margin-bottom: 2px;
-      }
-
-      .title-main {
-        font-size: 14px;
-        font-weight: 600;
-        color: #1f1b1d;
-        letter-spacing: -0.01em;
+        justify-content: flex-end;
       }
 
       .controls-bar {
         pointer-events: auto;
         display: flex;
-        flex-wrap: wrap;
         gap: 6px;
         background: rgba(255, 255, 255, 0.88);
         backdrop-filter: blur(12px);
@@ -124,38 +96,6 @@
         color: #ffffff;
       }
 
-      .hud-bottom {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 16px;
-      }
-
-      .hint {
-        font-size: 11px;
-        color: rgba(31, 27, 29, 0.48);
-        letter-spacing: 0.01em;
-        background: rgba(255, 255, 255, 0.78);
-        padding: 5px 10px;
-        border-radius: 999px;
-      }
-
-      .debug-panel {
-        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-        font-size: 10.5px;
-        line-height: 1.5;
-        color: #2b2427;
-        background: rgba(255, 255, 255, 0.92);
-        border: 1px solid rgba(31, 27, 29, 0.1);
-        border-radius: 8px;
-        padding: 8px 10px;
-        display: none;
-      }
-
-      .debug-panel.visible {
-        display: block;
-      }
-
       .loader {
         position: fixed;
         inset: 0;
@@ -184,9 +124,8 @@
       }
 
       .loader-text {
-        font-size: 12px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+        font-size: 12.5px;
+        letter-spacing: 0.02em;
         color: #7c6f73;
       }
 
@@ -201,28 +140,14 @@
 
     <div class="loader" id="loader">
       <div class="loader-dot"></div>
-      <div class="loader-text">Sculpting coral anatomy</div>
+      <div class="loader-text">just a min..</div>
     </div>
 
     <div class="hud" id="hud">
       <div class="hud-top">
-        <div class="title-block">
-          <div class="title-kicker">Specimen Study · Procedural SDF</div>
-          <div class="title-main">Dendroidal Branching Coral</div>
-        </div>
-        <div class="controls-bar" role="toolbar" aria-label="Camera presets">
-          <button class="btn active" data-cam="hero">Hero</button>
-          <button class="btn" data-cam="wide">Wide</button>
-          <button class="btn" data-cam="closeup">Close-up</button>
-          <button class="btn" data-cam="seam">Base Seam</button>
-          <button class="btn" data-cam="top">Crown</button>
-          <button class="btn" data-cam="back">Rear</button>
+        <div class="controls-bar" role="toolbar" aria-label="Controls">
           <button class="btn" id="btn-sway">Sway: On</button>
         </div>
-      </div>
-      <div class="hud-bottom">
-        <div class="hint">Drag to orbit · Scroll to zoom · Double-click to reset</div>
-        <div class="debug-panel" id="debug-panel"></div>
       </div>
     </div>
 
@@ -252,9 +177,7 @@
 
       const hudEl = document.getElementById('hud');
       const loaderEl = document.getElementById('loader');
-      const debugEl = document.getElementById('debug-panel');
       if (camParam || params.has('clean')) hudEl.classList.add('hidden');
-      if (debugMode) debugEl.classList.add('visible');
 
       function createRNG(seed) {
         let s = seed >>> 0;
@@ -2357,15 +2280,6 @@
           } else {
             slowFrames = Math.max(0, slowFrames - 1);
           }
-        }
-
-        if (debugMode && frameCount % 15 === 0) {
-          const info = renderer.info.render;
-          debugEl.textContent =
-            `GPU: ${gpuName.slice(0, 42)}\n` +
-            `Tier: q=${qParam} | DPR: ${currentDpr} | Build: ${coralBuild.stats.buildMs}ms\n` +
-            `Calls: ${info.calls} | Tris: ${info.triangles.toLocaleString()}\n` +
-            `Frame: ${smoothDt.toFixed(1)}ms (${(1000 / smoothDt).toFixed(0)} fps)`;
         }
       }
 
